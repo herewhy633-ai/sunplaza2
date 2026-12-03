@@ -230,8 +230,8 @@ for(let i=0;i<10;i++){const a=PX(375+i*101.5,0).z,b=PX(476.5+i*101.5,0).z,zc=(a+
   const id='Shop '+String(i+1).padStart(2,'0'),parts=[];
   parts.push(box(w,.06,len,M(0xe9ecef),(xU0+xU1)/2,.03,zc,g,false),box(.2,3.4,len,mat.wall,xU0+.1,1.7,zc,g));
   for(const sz of[-1,1])parts.push(box(w,3.4,.18,mat.wall,(xU0+xU1)/2,1.7,zc+sz*len/2,g));
-  parts.push(box(.3,.75,len+.2,facM[2],xU1,3.3,zc,g));
-  const yog=i===3;if(!yog){const sp=signPlane(id,len*.7,.55,'#23aaa0','#ffffff');sp.position.set(xU1+.17,3.3,zc);sp.rotation.y=Math.PI/2;g.add(sp);
+  const yog=i===3;if(!yog)parts.push(box(.3,.75,len+.2,facM[2],xU1,3.3,zc,g));
+  if(!yog){const sp=signPlane(id,len*.7,.55,'#23aaa0','#ffffff');sp.position.set(xU1+.17,3.3,zc);sp.rotation.y=Math.PI/2;g.add(sp);
   parts.push(box(.5,2.2,len-.8,M(0xffffff),xU0+.5,1.1,zc,g));}
   if(!yog)for(let r=0;r<3;r++)for(let k=0;k<4;k++)box(.3,.32,.5,[mat.blue,mat.tea,mat.green,facM[2],M(0xfdb451)][(i+r+k)%5],xU0+.75,.5+r*.7,zc-len/2+.9+k*(len-1.8)/3,g);
   if(!yog)parts.push(box(.8,1,len*.55,mat.counter,xU1-1.1,.5,zc+len*.1,g),box(.84,.08,len*.55+.04,facM[2],xU1-1.1,1.02,zc+len*.1,g));
