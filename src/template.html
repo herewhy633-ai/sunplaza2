@@ -45,6 +45,12 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 #results{list-style:none;margin:6px 0 0;padding:0;max-height:150px;overflow:auto}
 #results li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 4px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:8px;min-height:40px}
 #results li button b{font-weight:600;color:var(--blue)}
+#otherday{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 8px 7px 12px;border-radius:12px;background:#fff3e6;border:1px solid #f6b26b;color:#7a3d00;font-size:13px;line-height:1.35}
+#otherday[hidden]{display:none}
+#otherday span{flex:1}
+#otherday b{color:#c25400}
+#otherday button{flex:none;border:0;border-radius:10px;background:#f08a24;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 11px;cursor:pointer;min-height:34px}
+#jmsg{position:fixed;left:50%;top:38%;transform:translateX(-50%);max-width:calc(100% - 32px);background:rgba(18,26,44,.92);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;line-height:1.4;text-align:center;z-index:60;pointer-events:none;transition:opacity .35s;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #results .none{font-size:13px;color:var(--muted);padding:6px 4px}
 #today{position:fixed;top:14px;right:14px;width:250px;padding:14px 16px;z-index:5}
 #today h2{font-size:15px;margin:0 0 8px;font-weight:600}
@@ -90,13 +96,12 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 #lb .lbs img{flex:0 0 100%;width:100%;max-height:80vh;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
 #lb .lbd{display:flex;justify-content:center;gap:6px;margin-top:14px}#lb .lbd i{width:7px;height:7px;border-radius:50%;background:#666}#lb .lbd i.on{background:#0095f6}
 #card .x{position:absolute;top:8px;right:8px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;width:44px;height:44px}
-#note{position:fixed;right:14px;bottom:80px;font-size:12px;color:var(--muted);text-align:right;z-index:4;max-width:240px}
 #tag{position:fixed;pointer-events:none;transform:translate(-50%,-120%);font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:10px;white-space:nowrap;z-index:4}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-size:15px;color:var(--muted);z-index:3}
 [hidden]{display:none!important}
-@media(max-width:700px){#top{padding:10px 10px 8px;top:8px;left:8px;width:calc(100% - 16px)}#top .sub{display:none}#strip button{width:46px;min-height:52px}#strip{margin-bottom:8px}#today{bottom:70px;left:8px;right:auto;width:auto;padding:6px 12px;border-radius:14px}#today h2{display:none}#today .big{font-size:22px}#chips{bottom:8px}#cal button{min-height:32px;font-size:13px}#cal button small{display:none}#cal span.pad{min-height:32px}#today{top:auto}#today .rows,#today .hrs{display:none}h1{font-size:18px;margin-bottom:6px}#card{bottom:118px;left:8px;width:calc(100% - 16px)}#card.wide{width:calc(100% - 16px)}#card .phw,#card .dots{display:none}#card .see{display:flex}#card .mn{display:none}#card .mn1{display:block}#card .zone{font-size:12px}#note{display:none}#results{max-height:110px}}
+@media(max-width:700px){#top{padding:10px 10px 8px;top:8px;left:8px;width:calc(100% - 16px)}#top .sub{display:none}#strip button{width:46px;min-height:52px}#strip{margin-bottom:8px}#today{bottom:70px;left:8px;right:auto;width:auto;padding:6px 12px;border-radius:14px}#today h2{display:none}#today .big{font-size:22px}#chips{bottom:8px}#cal button{min-height:32px;font-size:13px}#cal button small{display:none}#cal span.pad{min-height:32px}#today{top:auto}#today .rows,#today .hrs{display:none}h1{font-size:18px;margin-bottom:6px}#card{bottom:118px;left:8px;width:calc(100% - 16px)}#card.wide{width:calc(100% - 16px)}#card .phw,#card .dots{display:none}#card .see{display:flex}#card .mn{display:none}#card .mn1{display:block}#card .zone{font-size:12px}#results{max-height:110px}}
 @keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.9)}70%{opacity:1;transform:translateY(-3px) scale(1.03)}100%{opacity:1;transform:none}}
-#top{animation:pop .7s 3.1s both}#today{animation:pop .7s 3.8s both}#chips{animation:pop .7s 4.1s both}#note{animation:pop .7s 4.3s both}
+#top{animation:pop .7s 3.1s both}#today{animation:pop .7s 3.8s both}#chips{animation:pop .7s 4.1s both}
 #splash{position:fixed;inset:0;z-index:50;background:#193768;display:grid;place-items:center;animation:splashOut .45s 1.5s ease-in both;pointer-events:none}
 #splash .in{display:flex;flex-direction:column;align-items:center;gap:14px;animation:logoPop .75s cubic-bezier(.2,1.5,.4,1) both}
 #splash img{width:min(46vw,220px);height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -119,13 +124,14 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
   <div class="srow"><input id="q" type="search" placeholder="ค้นหาเมนู เช่น ส้มตำ, กาแฟ, A12" autocomplete="off" aria-label="ค้นหาเมนู หรือเลขบูธ">
   <button id="homebtn" type="button" title="มุมมองเริ่มต้น" aria-label="มุมมองเริ่มต้น"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button><button id="calbtn" type="button" aria-expanded="false" aria-controls="calbox" title="เปิดปฏิทิน"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div>
   <div id="calbox" hidden><div class="f" id="calh">ธันวาคม 2569</div><div id="cal" role="grid" aria-labelledby="calh"></div></div>
+  <div id="otherday" role="status" hidden></div>
   <ul id="results" aria-live="polite"></ul>
 </section>
 <aside id="today" class="glass" aria-live="polite"></aside>
 <nav id="chips" class="glass" aria-label="หมวดสินค้า"></nav>
 <div id="card" class="glass" hidden></div>
+<div id="jmsg" role="status" hidden></div>
 <div id="tag" hidden></div>
-<p id="note">ข้อมูลตามการจองในระบบ ณ 2 ธ.ค. 2569 ร้านอาจเปลี่ยนแปลงหน้างาน · ฉบับทดลอง</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -139,7 +145,7 @@ const days=Object.keys(D.d).map(Number);
 const TD=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
 const dlabel=d=>TD[new Date(2026,11,d).getDay()]+' '+d+' ธ.ค. 2569';
 const now=new Date();const tday=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():1;
-const S={day:days.find(d=>d>=tday)||days[0],cat:-1,q:'',sel:null};
+const S={day:days.find(d=>d>=tday)||days[0],cat:-1,q:'',sel:null};const HOME=S.day;
 if(!window.THREE){$('load').textContent='โหลดไม่สำเร็จ ลองรีเฟรชอีกครั้ง';}else{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* scene */
@@ -426,6 +432,11 @@ fetch('shops/shops.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(
    img:(x.photos||[]).map(p=>'shops/photos/'+encodeURIComponent(p))}));
   if(S.q&&typeof search==='function')search();if(S.sel&&!S.sel.shop&&shopOf(S.sel))openCard(S.sel,false);}).catch(()=>{});
 const shopOf=s=>{if(!s||s.shop||!S.day)return null;const w=new Date(2026,11,S.day).getDay();return SHOPINFO.find(x=>(x.wd<0||x.wd===w)&&x.booths.includes(s.id)&&open(s)!=null)||null;};
+const WDN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const shopHit=(sh,q)=>(sh.name+' '+sh.en+' '+sh.tags+' '+sh.menu.join(' ')).toLowerCase().includes(q);
+/* next date (from today) the shop is really booked: weekday matches and one of its booths has a booking */
+const nextDay=sh=>{for(const d of days.slice().sort((a,b)=>a-b)){if(d<tday)continue;if(sh.wd>=0&&new Date(2026,11,d).getDay()!==sh.wd)continue;const b=sh.booths.find(x=>byId[x]&&(D.d[d]||{})[x]!=null);if(b)return{d,b};}return null;};
+let noteT=0;function note(m){const n=$('jmsg');n.textContent=m;n.hidden=false;n.style.opacity=1;clearTimeout(noteT);noteT=setTimeout(()=>{n.style.opacity=0;noteT=setTimeout(()=>n.hidden=true,350);},3800);}
 const label=s=>{const sh=shopOf(s);return sh?sh.name:D.p[open(s)];};
 
 const catOf=s=>{const p=open(s);return p==null?-1:D.c[p];};
@@ -452,7 +463,11 @@ renderCal();
 function renderStrip(){$('strip').innerHTML=days.map(d=>{const n=Object.keys(D.d[d]).length;return '<button type="button" role="option" data-d="'+d+'" aria-selected="'+(d===S.day)+'" class="'+(d===S.day?'sel ':'')+(d===tday?'today':'')+'"><small>'+(d===tday?'วันนี้':TD[new Date(2026,11,d).getDay()])+'</small><b>'+d+'</b><i>'+n+' ร้าน</i></button>';}).join('');
   const b=$('strip').querySelector('.sel');if(b)b.scrollIntoView({inline:'center',block:'nearest'});}
 renderStrip();
-function pickDay(d){S.day=d;renderCal();renderStrip();closeCard();paint(true);search();}
+function pickDay(d){S.day=d;renderCal();renderStrip();closeCard();paint(true);search();renderOther();}
+/* persistent reminder while viewing a day other than today (or the next market day when today is closed) */
+function renderOther(){const o=$('otherday');if(S.day===HOME){o.hidden=true;o.innerHTML='';return;}
+  const isToday=HOME===tday;o.innerHTML='<span>📅 กำลังดู <b>'+dlabel(S.day).replace(' 2569','')+'</b>'+(isToday?' · ไม่ใช่วันนี้':'')+'</span><button type="button">'+(isToday?'กลับไปวันนี้':'กลับไปวันตลาดเปิด')+'</button>';o.hidden=false;
+  o.querySelector('button').onclick=()=>{$('q').value='';S.q='';pickDay(HOME);};}
 $('strip').onclick=e=>{const b=e.target.closest('button');if(b)pickDay(+b.dataset.d);};
 $('homebtn').onclick=()=>{closeCard();const v=homeView();ctl.autoRotate=false;tween(v.p,v.t,1100);};
 $('calbtn').onclick=()=>{const o=$('calbox').hidden;$('calbox').hidden=!o;$('calbtn').setAttribute('aria-expanded',o);};
@@ -466,10 +481,16 @@ function renderToday(){const on=stalls.filter(s=>open(s)!=null),cnt=CATS.map((_,
 function search(){S.q=$('q').value.trim();const list=stalls.filter(s=>(S.q||S.cat>=0)&&match(s));
   const yq=(S.q&&/yog|โยเก|โยกุ|ไอศ|ไอติม|ของหวาน|ขนม|shop ?0?4/i.test(S.q)&&(S.cat<0||S.cat===2))||(!S.q&&S.cat===2);
   const yli=yq?'<li><button data-id="Shop 04"><span>'+ylogoImg(22)+' Yoguruto · โยเกิร์ต</span><b>Shop 04</b></button></li>':'';
-  $('results').innerHTML=!(S.q||S.cat>=0)?'':(list.length||yli)?yli+(()=>{const seen=new Set();return list.filter(s=>{const sh=shopOf(s);if(!sh)return true;if(seen.has(sh.name))return false;seen.add(sh.name);return true;});})().slice(0,30).map(s=>'<li><button data-id="'+esc(s.id)+'"><span>'+iconImg(iconKind(D.p[open(s)],D.c[open(s)]),COL[D.c[open(s)]],22)+' '+esc(label(s))+(shopOf(s)?' <em class="shp">ร้านแนะนำ</em>':'')+'</span><b>'+esc(shopOf(s)?shopOf(s).booths.filter(x=>byId[x]&&open(byId[x])!=null).join(' · '):s.id)+'</b></button></li>').join(''):'<li class="none">วันนี้ยังไม่พบร้านที่ตรงกับคำค้น ลองเลือกวันอื่น</li>';
+  const q=S.q.toLowerCase(),away=S.q?SHOPINFO.map((sh,i)=>[sh,i]).filter(([sh])=>shopHit(sh,q)&&!list.some(s=>shopOf(s)===sh)):[];
+  const arows=away.map(([sh,i])=>{const nd=nextDay(sh),p=nd?D.d[nd.d][nd.b]:null;return '<li><button data-shop="'+i+'"><span>'+(p!=null?iconImg(iconKind(D.p[p],D.c[p]),COL[D.c[p]],22)+' ':'')+esc(sh.name)+' <em class="shp">ร้านแนะนำ</em></span><b>'+(nd?esc((nd.d===tday?'วันนี้':TD[new Date(2026,11,nd.d).getDay()]+' '+nd.d+' ธ.ค.')+' · '+nd.b):'ยังไม่มีรอบ')+'</b></button></li>';}).join('');
+  $('results').innerHTML=!(S.q||S.cat>=0)?'':(list.length||yli||arows)?yli+(()=>{const seen=new Set();return list.filter(s=>{const sh=shopOf(s);if(!sh)return true;if(seen.has(sh.name))return false;seen.add(sh.name);return true;});})().slice(0,30).map(s=>'<li><button data-id="'+esc(s.id)+'"><span>'+iconImg(iconKind(D.p[open(s)],D.c[open(s)]),COL[D.c[open(s)]],22)+' '+esc(label(s))+(shopOf(s)?' <em class="shp">ร้านแนะนำ</em>':'')+'</span><b>'+esc(shopOf(s)?shopOf(s).booths.filter(x=>byId[x]&&open(byId[x])!=null).join(' · '):s.id)+'</b></button></li>').join('')+arows:'<li class="none">วันนี้ยังไม่พบร้านที่ตรงกับคำค้น ลองเลือกวันอื่น</li>';
   stalls.forEach(look);}
 $('q').addEventListener('input',search);
-$('results').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=byId[b.dataset.id];if(s&&!s.shop){$('q').value=label(s);S.q=$('q').value;}else if(s&&s.yog){$('q').value='Yoguruto';S.q='Yoguruto';}openCard(s,true);stalls.forEach(look);$('results').innerHTML='';$('q').blur();};
+$('results').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.shop!=null){const sh=SHOPINFO[+b.dataset.shop];if(!sh)return;const nd=nextDay(sh),every=sh.wd>=0?'ทุกวัน'+WDN[sh.wd]:'';
+    if(!nd){note(sh.name+(every?' มาขาย'+every:'')+' · ยังไม่มีรอบที่ยืนยันในระบบ');return;}
+    if(nd.d!==S.day)pickDay(nd.d);$('q').value=sh.name;S.q=sh.name;openCard(byId[nd.b],true);stalls.forEach(look);$('results').innerHTML='';$('q').blur();
+    note(sh.name+' มาขาย'+(nd.d===tday?'วันนี้':' '+dlabel(nd.d))+' · บูธ '+nd.b);return;}const s=byId[b.dataset.id];if(s&&!s.shop){$('q').value=label(s);S.q=$('q').value;}else if(s&&s.yog){$('q').value='Yoguruto';S.q='Yoguruto';}openCard(s,true);stalls.forEach(look);$('results').innerHTML='';$('q').blur();};
 $('q').addEventListener('focus',search);
 function openCard(s,fly){const prev=S.sel;S.sel=s;if(prev)look(prev);if(s.shop&&s.yog){$('card').innerHTML='<button class="x" aria-label="ปิด">×</button><h3>'+ylogoImg(30)+' Yoguruto</h3><div class="zone">Shop 04 · ห้องร้านค้าประจำ แนวผนังฝั่งตะวันตก</div><span class="st" style="background:#ffd33e;color:#4a2a14">โยเกิร์ต · ของหวาน</span><p>โยเกิร์ตกดสดพร้อมท็อปปิ้ง เปิดตามเวลาตลาด จันทร์–ศุกร์</p>';$('card').hidden=false;$('card').querySelector('.x').onclick=closeCard;if(fly)flyTo(s);return;}
   if(s.shop){$('card').innerHTML='<button class="x" aria-label="ปิด">×</button><h3>'+esc(s.id)+'</h3><div class="zone">ห้องร้านค้าประจำ · แนวผนังฝั่งตะวันตก</div><span class="st" style="background:#23aaa0">ร้านค้าประจำ</span><p>เปิดตามเวลาตลาด จันทร์–ศุกร์</p>';$('card').hidden=false;$('card').querySelector('.x').onclick=closeCard;if(fly)flyTo(s);return;}look(s);const p=open(s);

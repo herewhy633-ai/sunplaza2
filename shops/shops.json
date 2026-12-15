@@ -42,6 +42,89 @@
         "tuapaep-3.jpg",
         "tuapaep-4.jpg"
       ]
+    },
+    {
+      "name": "กล้วยปิ้งเลขเด็ด",
+      "en": "Grilled Banana (Kluay Ping)",
+      "booths": [
+        "A5"
+      ],
+      "day": "พุธ",
+      "menu": [
+        "กล้วยปิ้งสูตรโบราณ",
+        "กล้วยปิ้งเสียบไม้",
+        "น้ำจิ้มกล้วยปิ้งสูตรเด็ด"
+      ],
+      "keywords": "กล้วยปิ้ง กล้วย ปิ้ง กล้วยย่าง เลขเด็ด กล้วยปิ้งเลขเด็ด น้ำจิ้ม ขนมไทย ของหวาน grilled banana kluay ping thai dessert",
+      "photos": [
+        "kluaypping-1.jpg",
+        "kluaypping-2.jpg",
+        "kluaypping-3.jpg",
+        "kluaypping-4.jpg"
+      ]
+    },
+    {
+      "name": "ขนมเบื้องไทยตลาดพลู",
+      "en": "Thai Crispy Pancake (Kanom Buang Thai Talad Phlu)",
+      "booths": [
+        "B20"
+      ],
+      "day": "พุธ",
+      "menu": [
+        "ขนมเบื้องไส้หวาน (ฝอยทอง มะพร้าว)",
+        "ขนมเบื้องไส้เค็ม (กุ้ง ต้นหอม)"
+      ],
+      "keywords": "ขนมเบื้อง ขนมเบื้องไทย ตลาดพลู ศรินทร์ทิพย์ sarinthip ขนมไทย ของหวาน ไส้หวาน ไส้เค็ม ฝอยทอง มะพร้าว kanom buang thai crispy pancake",
+      "photos": [
+        "khanombueang-1.jpg",
+        "khanombueang-2.jpg",
+        "khanombueang-3.jpg",
+        "khanombueang-4.jpg"
+      ]
+    },
+    {
+      "name": "ปลายกนิ้ว",
+      "en": "Fish Ball Skewers (Pla Yok Niw)",
+      "booths": [
+        "A10"
+      ],
+      "day": "พฤหัส",
+      "menu": [
+        "ลูกชิ้นปลาไม้เสียบ",
+        "เกี๊ยวปลา",
+        "เต้าหู้ปลา",
+        "น้ำจิ้มรสแซ่บ"
+      ],
+      "keywords": "ลูกชิ้น ลูกชิ้นปลา ปลายกนิ้ว ปลา ยกนิ้ว ไม้เสียบ ลูกชิ้นไม้ เกี๊ยวปลา เต้าหู้ปลา น้ำจิ้ม สุดยอดลูกชิ้นปลา fish ball skewers",
+      "photos": [
+        "playoknew-1.jpg",
+        "playoknew-2.jpg",
+        "playoknew-3.jpg",
+        "playoknew-4.jpg"
+      ]
+    },
+    {
+      "name": "Spaghetti Boy",
+      "en": "Spaghetti Boy · สปาเกตตี้",
+      "booths": [
+        "B7"
+      ],
+      "day": "อังคาร",
+      "menu": [
+        "คาโบนาร่า",
+        "ครีมผักโขม",
+        "ทรัฟเฟิลซอส",
+        "ผัดพริกแห้ง เบคอน/ไส้กรอก",
+        "ไส้กรอกเยอรมัน"
+      ],
+      "keywords": "สปาเกตตี้ สปาเก็ตตี้ สปาเก็ตตี spaghetti spaghetti boy เส้น พาสต้า pasta คาโบนาร่า carbonara ครีมผักโขม ทรัฟเฟิล truffle ผัดพริกแห้ง ไส้กรอก เบคอน อาหารฝรั่ง",
+      "photos": [
+        "spaghettiboy-1.jpg",
+        "spaghettiboy-2.jpg",
+        "spaghettiboy-3.jpg",
+        "spaghettiboy-4.jpg",
+        "spaghettiboy-5.jpg"
+      ]
     }
   ]
 }
