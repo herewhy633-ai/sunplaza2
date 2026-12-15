@@ -64,12 +64,37 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 #card .zone{font-size:13px;color:var(--muted);margin-bottom:10px}
 #card .st{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;color:#fff;margin-bottom:8px}
 #card p{margin:4px 0 0;font-size:15px}
+#card.wide{width:min(360px,calc(100% - 28px));max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:thin}
+#card.wide .x{position:sticky;float:right;top:0;margin:-8px -8px 0 0;z-index:3;background:rgba(0,0,0,.35);border-radius:50%;color:#fff;width:36px;height:36px;font-size:22px;line-height:36px}
+#card .phw{position:relative;margin:2px 0 10px}
+#card .ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none}
+#card .ph::-webkit-scrollbar{display:none}
+#card .nv{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1d1d1f;font-size:24px;line-height:32px;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+#card .nv.pv{left:6px} #card .nv.nx{right:6px} #card .nv[hidden]{display:none}
+#card .ph img{flex:0 0 100%;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;display:block}
+#card .cnt{position:absolute;top:8px;right:8px;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);border-radius:10px;padding:2px 8px}
+#card .dots{display:flex;justify-content:center;gap:5px;margin:-4px 0 10px}
+#card .dots i{width:6px;height:6px;border-radius:50%;background:#c4c4c8}#card .dots i.on{background:#0095f6}
+#card .mn1{display:none;font-size:13px;color:var(--muted);margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card .st.fri{background:#1f4fd1;margin-left:6px}
+#card .mn{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+#card .mn span{font-size:13px;background:#fff3e3;color:#8a4a00;border-radius:12px;padding:2px 9px}
+#results em.shp{font-style:normal;font-size:11px;font-weight:600;background:#1f4fd1;color:#fff;border-radius:10px;padding:1px 7px;margin-left:4px}
+#card .see{display:none;align-items:center;gap:10px;width:100%;margin-top:10px;padding:6px 10px 6px 6px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:inherit;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+#card .see img{width:44px;height:44px;border-radius:8px;object-fit:cover}#card .see span{flex:1}#card .see b{font-size:22px}
+#lb{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;justify-content:center}#lb[hidden]{display:none}
+#lb .lbt{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px 16px;color:#fff;z-index:2;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+#lb .lbt b{flex:1;font-size:17px}#lb .lbc{font-size:13px;background:rgba(255,255,255,.18);border-radius:10px;padding:2px 9px}
+#lb .lbx{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:28px;line-height:44px;padding:0;cursor:pointer}
+#lb .lbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#lb .lbs::-webkit-scrollbar{display:none}
+#lb .lbs img{flex:0 0 100%;width:100%;max-height:80vh;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
+#lb .lbd{display:flex;justify-content:center;gap:6px;margin-top:14px}#lb .lbd i{width:7px;height:7px;border-radius:50%;background:#666}#lb .lbd i.on{background:#0095f6}
 #card .x{position:absolute;top:8px;right:8px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;width:44px;height:44px}
 #note{position:fixed;right:14px;bottom:80px;font-size:12px;color:var(--muted);text-align:right;z-index:4;max-width:240px}
 #tag{position:fixed;pointer-events:none;transform:translate(-50%,-120%);font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:10px;white-space:nowrap;z-index:4}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-size:15px;color:var(--muted);z-index:3}
 [hidden]{display:none!important}
-@media(max-width:700px){#top{padding:10px 10px 8px;top:8px;left:8px;width:calc(100% - 16px)}#top .sub{display:none}#strip button{width:46px;min-height:52px}#strip{margin-bottom:8px}#today{bottom:70px;left:8px;right:auto;width:auto;padding:6px 12px;border-radius:14px}#today h2{display:none}#today .big{font-size:22px}#chips{bottom:8px}#cal button{min-height:32px;font-size:13px}#cal button small{display:none}#cal span.pad{min-height:32px}#today{top:auto}#today .rows,#today .hrs{display:none}h1{font-size:18px;margin-bottom:6px}#card{bottom:118px;left:8px;width:calc(100% - 16px)}#note{display:none}#results{max-height:110px}}
+@media(max-width:700px){#top{padding:10px 10px 8px;top:8px;left:8px;width:calc(100% - 16px)}#top .sub{display:none}#strip button{width:46px;min-height:52px}#strip{margin-bottom:8px}#today{bottom:70px;left:8px;right:auto;width:auto;padding:6px 12px;border-radius:14px}#today h2{display:none}#today .big{font-size:22px}#chips{bottom:8px}#cal button{min-height:32px;font-size:13px}#cal button small{display:none}#cal span.pad{min-height:32px}#today{top:auto}#today .rows,#today .hrs{display:none}h1{font-size:18px;margin-bottom:6px}#card{bottom:118px;left:8px;width:calc(100% - 16px)}#card.wide{width:calc(100% - 16px)}#card .phw,#card .dots{display:none}#card .see{display:flex}#card .mn{display:none}#card .mn1{display:block}#card .zone{font-size:12px}#note{display:none}#results{max-height:110px}}
 @keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.9)}70%{opacity:1;transform:translateY(-3px) scale(1.03)}100%{opacity:1;transform:none}}
 #top{animation:pop .7s 3.1s both}#today{animation:pop .7s 3.8s both}#chips{animation:pop .7s 4.1s both}#note{animation:pop .7s 4.3s both}
 #splash{position:fixed;inset:0;z-index:50;background:#193768;display:grid;place-items:center;animation:splashOut .45s 1.5s ease-in both;pointer-events:none}
@@ -393,9 +418,19 @@ seed=13;const CARC=[0xf2f2f2,0x1d2433,0x9aa3aa,0xc23a2b,0x2b4a7a,0xe8e3d8];
 const steamG=new THREE.SphereGeometry(.22,8,6);const steam=[];
 /* state & paint */
 const open=s=>(D.d[S.day]||{})[s.id];
+/* Named shops shown on top of the booking data (photos supplied by the market, SUNPLAZA_MARKET) */
+let SHOPINFO=[];
+const WD={'อาทิตย์':0,'จันทร์':1,'อังคาร':2,'พุธ':3,'พฤหัส':4,'พฤหัสบดี':4,'ศุกร์':5,'เสาร์':6};
+fetch('shops/shops.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.shops))return;
+  SHOPINFO=j.shops.map(x=>({name:x.name||'',en:x.en||'',booths:x.booths||[],wd:(x.day in WD)?WD[x.day]:-1,menu:x.menu||[],tags:x.keywords||'',
+   img:(x.photos||[]).map(p=>'shops/photos/'+encodeURIComponent(p))}));
+  if(typeof search==='function')search();if(S.sel&&!S.sel.shop)openCard(S.sel,false);}).catch(()=>{});
+const shopOf=s=>{if(!s||s.shop||!S.day)return null;const w=new Date(2026,11,S.day).getDay();return SHOPINFO.find(x=>(x.wd<0||x.wd===w)&&x.booths.includes(s.id)&&open(s)!=null)||null;};
+const label=s=>{const sh=shopOf(s);return sh?sh.name:D.p[open(s)];};
+
 const catOf=s=>{const p=open(s);return p==null?-1:D.c[p];};
 const match=s=>{const p=open(s);if(p==null)return false;if(S.cat>=0&&D.c[p]!==S.cat)return false;
-  if(S.q){const q=S.q.toLowerCase();return D.p[p].toLowerCase().includes(q)||s.id.toLowerCase()===q;}return true;};
+  if(S.q){const q=S.q.toLowerCase(),sh=shopOf(s);return D.p[p].toLowerCase().includes(q)||s.id.toLowerCase()===q||(!!sh&&(sh.name+' '+sh.en+' '+sh.tags+' '+sh.menu.join(' ')).toLowerCase().includes(q));}return true;};
 function look(s){if(s.shop)return;const p=open(s),on=p!=null;s.live.visible=on;s.base.material=on?mat.counter:mat.closed;
   if(on){const dim=(S.cat>=0||!!S.q)&&!match(s),m=dim?mat.closedTop:catM[D.c[p]],sm=dim?mat.closedTop:stripeM[D.c[p]];const kd=iconKind(D.p[p],D.c[p]);if(s.kind!==kd){s.kind=kd;buildProps(s,kd);}s.ic.material.map=iconTex(kd,dim?'#b9b4a8':COL[D.c[p]]);s.ic.material.opacity=dim?.55:1;s.ic.material.needsUpdate=true;s.band.material=m;s.roof.material=s.ev?(dim?mat.closedTop:sm):sm;}
   if(s===S.sel)s.base.material=mat.hi;}
@@ -431,18 +466,46 @@ function renderToday(){const on=stalls.filter(s=>open(s)!=null),cnt=CATS.map((_,
 function search(){S.q=$('q').value.trim();const list=stalls.filter(s=>(S.q||S.cat>=0)&&match(s));
   const yq=(S.q&&/yog|โยเก|โยกุ|ไอศ|ไอติม|ของหวาน|ขนม|shop ?0?4/i.test(S.q)&&(S.cat<0||S.cat===2))||(!S.q&&S.cat===2);
   const yli=yq?'<li><button data-id="Shop 04"><span>'+ylogoImg(22)+' Yoguruto · โยเกิร์ต</span><b>Shop 04</b></button></li>':'';
-  $('results').innerHTML=!(S.q||S.cat>=0)?'':(list.length||yli)?yli+list.slice(0,30).map(s=>'<li><button data-id="'+esc(s.id)+'"><span>'+iconImg(iconKind(D.p[open(s)],D.c[open(s)]),COL[D.c[open(s)]],22)+' '+esc(D.p[open(s)])+'</span><b>'+esc(s.id)+'</b></button></li>').join(''):'<li class="none">วันนี้ยังไม่พบร้านที่ตรงกับคำค้น ลองเลือกวันอื่น</li>';
+  $('results').innerHTML=!(S.q||S.cat>=0)?'':(list.length||yli)?yli+(()=>{const seen=new Set();return list.filter(s=>{const sh=shopOf(s);if(!sh)return true;if(seen.has(sh.name))return false;seen.add(sh.name);return true;});})().slice(0,30).map(s=>'<li><button data-id="'+esc(s.id)+'"><span>'+iconImg(iconKind(D.p[open(s)],D.c[open(s)]),COL[D.c[open(s)]],22)+' '+esc(label(s))+(shopOf(s)?' <em class="shp">ร้านแนะนำ</em>':'')+'</span><b>'+esc(shopOf(s)?shopOf(s).booths.filter(x=>byId[x]&&open(byId[x])!=null).join(' · '):s.id)+'</b></button></li>').join(''):'<li class="none">วันนี้ยังไม่พบร้านที่ตรงกับคำค้น ลองเลือกวันอื่น</li>';
   stalls.forEach(look);}
 $('q').addEventListener('input',search);
-$('results').onclick=e=>{const b=e.target.closest('button');if(!b)return;openCard(byId[b.dataset.id],true);};
+$('results').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=byId[b.dataset.id];if(s&&!s.shop){$('q').value=label(s);S.q=$('q').value;}else if(s&&s.yog){$('q').value='Yoguruto';S.q='Yoguruto';}openCard(s,true);stalls.forEach(look);$('results').innerHTML='';$('q').blur();};
+$('q').addEventListener('focus',search);
 function openCard(s,fly){const prev=S.sel;S.sel=s;if(prev)look(prev);if(s.shop&&s.yog){$('card').innerHTML='<button class="x" aria-label="ปิด">×</button><h3>'+ylogoImg(30)+' Yoguruto</h3><div class="zone">Shop 04 · ห้องร้านค้าประจำ แนวผนังฝั่งตะวันตก</div><span class="st" style="background:#ffd33e;color:#4a2a14">โยเกิร์ต · ของหวาน</span><p>โยเกิร์ตกดสดพร้อมท็อปปิ้ง เปิดตามเวลาตลาด จันทร์–ศุกร์</p>';$('card').hidden=false;$('card').querySelector('.x').onclick=closeCard;if(fly)flyTo(s);return;}
   if(s.shop){$('card').innerHTML='<button class="x" aria-label="ปิด">×</button><h3>'+esc(s.id)+'</h3><div class="zone">ห้องร้านค้าประจำ · แนวผนังฝั่งตะวันตก</div><span class="st" style="background:#23aaa0">ร้านค้าประจำ</span><p>เปิดตามเวลาตลาด จันทร์–ศุกร์</p>';$('card').hidden=false;$('card').querySelector('.x').onclick=closeCard;if(fly)flyTo(s);return;}look(s);const p=open(s);
   const zone=s.ev?'พื้นที่ Event / CSR':'แถว '+s.id[0];
+  const sh=shopOf(s);
+  if(sh){$('card').innerHTML='<button class="x" aria-label="ปิด">×</button><h3>'+iconImg(iconKind(D.p[p],D.c[p]),COL[D.c[p]],40)+' '+esc(sh.name)+'</h3><div class="zone">'+esc(sh.en)+' · บูธ '+esc(s.id)+' · '+zone+'</div>'+
+    (sh.img.length?'<div class="phw"><div class="ph">'+sh.img.map((u,i)=>'<img src="'+u+'" alt="'+esc(sh.name)+' รูปที่ '+(i+1)+'" loading="lazy">').join('')+'</div>'+
+    (sh.img.length>1?'<button class="nv pv" aria-label="รูปก่อนหน้า">‹</button><button class="nv nx" aria-label="รูปถัดไป">›</button><span class="cnt">1/'+sh.img.length+'</span>':'')+'</div>':'')+
+    (sh.img.length>1?'<div class="dots">'+sh.img.map((_,i)=>'<i class="'+(i?'':'on')+'"></i>').join('')+'</div>':'')+
+    '<span class="st" style="background:'+COL[D.c[p]]+'">'+CATS[D.c[p]]+'</span>'+(sh.wd>=0?'<span class="st fri">ทุกวัน'+['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'][sh.wd]+'</span>':'')+
+    '<div class="mn">'+sh.menu.map(m=>'<span>'+esc(m)+'</span>').join('')+'</div><p class="mn1">เมนู: '+esc(sh.menu.join(' · '))+'</p>'+
+    '<p>เปิดขาย'+(S.day===tday?'วันนี้':' '+dlabel(S.day))+' ที่บูธ '+sh.booths.join(' · ')+'</p>'+
+    (sh.img.length?'<button class="see" type="button"><img src="'+sh.img[0]+'" alt=""><span>ดูรูปร้าน '+sh.img.length+' รูป</span><b>›</b></button>':'');
+   $('card').classList.add('wide');
+   {const ph=$('card').querySelector('.ph'),pv=$('card').querySelector('.pv'),nx=$('card').querySelector('.nx');
+    if(pv){const step=()=>ph.clientWidth,upd=()=>{const k=Math.round(ph.scrollLeft/ph.clientWidth);pv.hidden=k<=0;nx.hidden=k>=sh.img.length-1;
+       $('card').querySelectorAll('.dots i').forEach((x,j)=>x.classList.toggle('on',j===k));const c=$('card').querySelector('.cnt');if(c)c.textContent=(k+1)+'/'+sh.img.length;};
+     pv.onclick=()=>ph.scrollBy({left:-step(),behavior:'smooth'});nx.onclick=()=>ph.scrollBy({left:step(),behavior:'smooth'});ph.addEventListener('scroll',upd,{passive:true});requestAnimationFrame(upd);}}
+   {const sb=$('card').querySelector('.see');if(sb)sb.onclick=()=>openLB(sh);}
+   $('card').hidden=false;$('card').querySelector('.x').onclick=closeCard;if(fly)flyTo(s);return;}
+  $('card').classList.remove('wide');
   $('card').innerHTML='<button class="x" aria-label="ปิด">×</button><h3>'+(p!=null?iconImg(iconKind(D.p[p],D.c[p]),COL[D.c[p]],40)+' ':'')+esc(p!=null?D.p[p]:'บูธว่าง')+'</h3><div class="zone">บูธ '+esc(s.id)+' · '+zone+'</div>'+
    (p!=null?'<span class="st" style="background:'+COL[D.c[p]]+'">'+CATS[D.c[p]]+'</span><p>เปิดขาย'+(S.day===tday?'วันนี้':' '+dlabel(S.day))+' ตามการจอง</p>'
     :'<span class="st" style="background:#8a8f9c">ว่างวันนี้</span><p>สนใจเช่าพื้นที่ ทักมาที่ LINE OA ซันพลาซา 2</p>');
   $('card').hidden=false;$('card').querySelector('.x').onclick=closeCard;
   if(fly)flyTo(s);}
+
+/* full-screen photo viewer (phone): one photo at a time like IG, close button top-right */
+function openLB(sh){let lb=document.getElementById('lb');if(!lb){lb=document.createElement('div');lb.id='lb';document.body.appendChild(lb);}
+  lb.innerHTML='<div class="lbt"><b>'+esc(sh.name)+'</b><span class="lbc">1/'+sh.img.length+'</span><button class="lbx" aria-label="ปิดรูป">×</button></div>'+
+   '<div class="lbs">'+sh.img.map((u,i)=>'<img src="'+u+'" alt="'+esc(sh.name)+' รูปที่ '+(i+1)+'">').join('')+'</div>'+
+   '<div class="lbd">'+sh.img.map((_,i)=>'<i class="'+(i?'':'on')+'"></i>').join('')+'</div>';
+  lb.hidden=false;const s=lb.querySelector('.lbs');
+  s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/s.clientWidth);lb.querySelector('.lbc').textContent=(k+1)+'/'+sh.img.length;lb.querySelectorAll('.lbd i').forEach((x,j)=>x.classList.toggle('on',j===k));},{passive:true});
+  lb.querySelector('.lbx').onclick=()=>{lb.hidden=true;};}
+
 function closeCard(){const s=S.sel;S.sel=null;if(s)look(s);$('card').hidden=true;}
 /* camera intro + fly */
 let tw=null;function tween(p,t,d){tw={p0:cam.position.clone(),t0:ctl.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),s:performance.now(),d};}
