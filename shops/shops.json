@@ -22,6 +22,26 @@
         "kaitod-1.jpg",
         "kaitod-2.jpg"
       ]
+    },
+    {
+      "name": "ถั่วแปบ",
+      "en": "Thai Coconut Dumplings (Tua Paep)",
+      "booths": [
+        "B16"
+      ],
+      "day": "ศุกร์",
+      "menu": [
+        "ถั่วแปบคลุกมะพร้าว",
+        "ถั่วแปบคลุกงาคั่ว",
+        "ถั่วแปบคลุกถั่ว"
+      ],
+      "keywords": "ถั่วแปบ ถั่วแปป ขนมไทย ขนมหวาน มะพร้าว งา งาคั่ว ถั่ว แป้งนุ่ม tua paep thai dessert coconut",
+      "photos": [
+        "tuapaep-1.jpg",
+        "tuapaep-2.jpg",
+        "tuapaep-3.jpg",
+        "tuapaep-4.jpg"
+      ]
     }
   ]
 }
